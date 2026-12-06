@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ต้นคริสต์มาสของเรา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: radial-gradient(circle at top, #13312b 0%, #07131a 75%);
+      --panel-bg: rgba(17, 29, 38, 0.96);
+      --select-modal-bg: var(--panel-bg);
+      --admin-modal-bg: var(--panel-bg);
+      --stage-bg: #0b1920;
+      --option-bg: rgba(15, 23, 42, 0.88);
+      --option-selected-bg: rgba(245, 158, 11, 0.2);
+      --option-selected-border: #f59e0b;
+      --attach-img-bg: rgba(15, 23, 42, 0.72);
+      --attach-audio-bg: rgba(15, 23, 42, 0.72);
+      --accent-red: #e11d48;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.6);
+      --danger-text: #fca5a5;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background: var(--page-bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    .header { text-align: center; margin-bottom: 8px; }
+    h1 { margin: 0; font-size: 1.65rem; text-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
+    .subtitle { margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+    .info-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 8px 0 6px;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .pill.offline .dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .pill.syncing .dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red), #be123c);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-admin {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-admin.unlocked {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .tree-stage {
+      position: relative;
+      width: min(92vw, 420px);
+      height: min(118vw, 540px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--stage-bg);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .tree-custom-img {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 82%;
+      height: 86%;
+      object-fit: contain;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .tree-stage.has-custom-tree .tree-svg { display: none; }
+    .tree-stage.has-custom-tree .tree-custom-img { display: block; }
+
+    .ornament {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      line-height: 1;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+      transition: transform 0.18s ease;
+      animation: sway 3.2s ease-in-out infinite;
+    }
+
+    .ornament img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ornament:hover { transform: translate(-50%, -50%) scale(1.3); z-index: 20; }
+
+    @keyframes sway {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -4px; }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--panel-bg);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    #formModal .modal-box { background: var(--select-modal-bg); background-size: cover; background-position: center; }
+    #adminModal .modal-box { background: var(--admin-modal-bg); background-size: cover; background-position: center; }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: none;
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 24px;
+      width: 32px;
+      height: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: #fff; }
+
+    label { display: block; margin-top: 12px; margin-bottom: 5px; font-size: 0.88rem; color: #e2e8f0; }
+
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .attach-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-size: cover;
+      background-position: center;
+      margin-top: 4px;
+    }
+
+    .attach-img-box { background: var(--attach-img-bg); background-size: cover; background-position: center; }
+    .attach-audio-box { background: var(--attach-audio-bg); background-size: cover; background-position: center; }
+
+    input[type="file"] { width: 100%; font-size: 0.84rem; color: var(--text-muted); }
+
+    .ornament-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+
+    .orn-item {
+      background: var(--option-bg);
+      background-size: cover;
+      background-position: center;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .orn-item .orn-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .orn-item .orn-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .orn-item .orn-label { font-size: 0.72rem; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .orn-item.selected { border-color: var(--option-selected-border); background: var(--option-selected-bg); transform: scale(1.03); }
+
+    .audio-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+    .btn-small {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .locked-card {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      text-align: center;
+      color: #fde68a;
+      font-size: 0.9rem;
+    }
+
+    .content-card {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .preview-media { width: 100%; border-radius: 10px; margin-top: 12px; }
+    .status-text { margin-top: 8px; font-size: 0.82rem; color: #fca5a5; min-height: 18px; }
+
+    .toast-note {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast-note.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1 id="pageTitle">ต้นคริสต์มาสของเรา</h1>
+    <p class="subtitle">กดเลือกของตกแต่ง ฝากข้อความ ภาพ หรือเสียง แล้ววางบนต้นสนได้ทันที</p>
+  </div>
+
+  <div class="info-bar">
+    <div class="pill syncing" id="syncPill">
+      <span class="dot"></span>
+      <span id="syncText">กำลังเชื่อม Firebase...</span>
+    </div>
+    <button type="button" class="btn-ghost" onclick="syncFromFirebase(true)">ซิงค์ข้อมูล</button>
+    <button type="button" class="btn-ghost" onclick="copyCurrentLink()">คัดลอกลิงก์</button>
+    <button type="button" class="btn-ghost" id="exportBtn" style="display: none;" onclick="exportDataJson()">สำรองข้อมูล (.json)</button>
+  </div>
+
+  <div class="top-bar">
+    <button class="btn-primary" onclick="openModal('formModal')">เลือกของตกแต่ง & ฝากข้อความ</button>
+    <button class="btn-admin" id="adminBtn" onclick="handleAdminButton()">โหมดแอดมิน (ล็อกอยู่)</button>
+  </div>
+
+  <div class="tree-stage" id="treeStage">
+    <svg class="tree-svg" id="defaultTreeSvg" viewBox="0 0 320 420" preserveAspectRatio="none">
+      <rect x="140" y="355" width="40" height="50" rx="4" fill="#5c3a21" />
+      <polygon id="svgTier1" points="160,35 65,165 255,165" fill="#15803d" />
+      <polygon id="svgTier2" points="160,110 42,260 278,260" fill="#166534" />
+      <polygon id="svgTier3" points="160,195 22,360 298,360" fill="#14532d" />
+      <polygon points="160,8 168,26 188,26 172,38 178,56 160,45 142,56 148,38 132,26 152,26" fill="#facc15" />
+    </svg>
+    <img class="tree-custom-img" id="treeCustomImg" alt="ต้นสน">
+  </div>
+
+  <div class="modal" id="formModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('formModal')">&times;</button>
+      <h3 style="margin: 0 0 6px;">แขวนของตกแต่งบนต้นสน</h3>
+
+      <label>1. เลือกของตกแต่ง</label>
+      <div class="ornament-grid" id="ornamentGrid"></div>
+
+      <label for="senderName">2. ชื่อผู้ส่ง</label>
+      <input type="text" id="senderName" placeholder="พิมพ์ชื่อหรือนามแฝงของคุณ">
+
+      <label for="senderMsg">3. ข้อความ</label>
+      <textarea id="senderMsg" rows="3" placeholder="เขียนข้อความที่อยากฝากไว้..."></textarea>
+
+      <label for="senderImg">4. แนบรูปภาพ (ไม่บังคับ)</label>
+      <div class="attach-box attach-img-box" id="attachImgBox">
+        <input type="file" id="senderImg" accept="image/*">
+      </div>
+
+      <label>5. แนบไฟล์เสียง หรืออัดเสียง (ไม่บังคับ)</label>
+      <div class="attach-box attach-audio-box" id="attachAudioBox">
+        <input type="file" id="senderAudioFile" accept="audio/*">
+        <div class="audio-tools">
+          <button type="button" class="btn-small" id="recBtn" onclick="toggleRecording()">เริ่มอัดเสียง</button>
+          <span id="recStatus" style="font-size: 0.82rem; color: #cbd5e1;"></span>
+        </div>
+      </div>
+      <audio id="recPreview" class="preview-media" controls style="display: none;"></audio>
+
+      <div class="status-text" id="formStatus"></div>
+      <button type="button" class="btn-primary" id="saveBtn" style="width: 100%; margin-top: 10px;" onclick="submitOrnament()">
+        บันทึกชื่อและวางบนต้นสน
+      </button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+      <h3 style="margin: 0 0 6px;">ยืนยันรหัสแอดมิน</h3>
+      <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+        กรอกรหัสแอดมินเพื่อเปิดดูข้อความ รูปภาพ เสียง และลบข้อความได้
+      </p>
+      <label for="adminCodeInput">รหัสแอดมิน</label>
+      <input type="password" id="adminCodeInput" placeholder="กรอกรหัสแอดมิน">
+      <div class="status-text" id="adminStatus"></div>
+      <button type="button" class="btn-primary" style="width: 100%; margin-top: 12px;" onclick="verifyAdmin()">
+        ปลดล็อกการเข้าดู
+      </button>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      <h3 id="detailTitle" style="margin: 0; color: #fbbf24;"></h3>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-note" id="toastNote"></div>
+
+  <script>
+    // =========================================================
+    // จุดตั้งค่าหลัก และจุดเปลี่ยนหน้าตาด้วย URL
+    // =========================================================
+    const CONFIG = {
+      staffKey: 'LUCO',
+      storageKey: 'instant_tree_items_v1',
+
+      // ตั้งค่า Firebase Realtime Database (ใส่ databaseURL จากโปรเจกต์ Firebase ของคุณ)
+      // ตัวอย่าง: 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app'
+      firebase: {
+        databaseURL: 'https://xmas-8c3d8-default-rtdb.asia-southeast1.firebasedatabase.app/',
+        path: 'christmas_tree_messages',
+        authSecret: '', // เว้นว่าง '' หากตั้ง Database Rules แบบอ่าน/เขียนสาธารณะ หรือใส่ Database Secret หากจำเป็น
+        pollIntervalMs: 6000
+      },
+
+      assets: {
+        // 1) พื้นหลังหน้าเว็บ
+        pageBackgroundUrl: '',
+        fallbackPageBackground: 'radial-gradient(circle at top, #13312b 0%, #07131a 75%)',
+
+        // 2) ฉากต้นสน (พื้นหลังกรอบต้นสน)
+        treeStageBackgroundUrl: '',
+        fallbackTreeStageBackground: '#0b1920',
+
+        // 3) ต้นสน (ถ้าใส่ URL จะใช้รูปต้นสนแทนต้นสน SVG)
+        treeImageUrl: '',
+        treeImageWidthPercent: 82,
+        treeImageHeightPercent: 86,
+
+        // 4) Pop-up เลือกของตกแต่ง
+        selectModalBackgroundUrl: '',
+        fallbackSelectModalBackground: 'rgba(17, 29, 38, 0.96)',
+
+        // 5) Pop-up โหมดแอดมิน
+        adminModalBackgroundUrl: '',
+        fallbackAdminModalBackground: 'rgba(17, 29, 38, 0.96)',
+
+        // 7) Pop-up ปุ่มแนบรูปภาพ
+        attachImageBtnBgUrl: '',
+        fallbackAttachImageBtnBg: 'rgba(15, 23, 42, 0.72)',
+
+        // 8) Pop-up ปุ่มแนบเสียง
+        attachAudioBtnBgUrl: '',
+        fallbackAttachAudioBtnBg: 'rgba(15, 23, 42, 0.72)'
+      },
+
+      theme: {
+        optionCardBackground: 'rgba(15, 23, 42, 0.88)',
+        optionSelectedBackground: 'rgba(245, 158, 11, 0.2)',
+        optionSelectedBorder: '#f59e0b'
+      },
+
+      tree: {
+        title: 'ต้นคริสต์มาสของเรา',
+        tierColors: ['#15803d', '#166534', '#14532d'],
+        minTopPercent: 22,
+        maxTopPercent: 84,
+        centerXPercent: 50,
+        maxHalfWidthPercent: 34
+      },
+
+      // 6) ภาพของตกแต่งทั้งแปด (ใส่ imageUrl ของแต่ละชิ้นได้แยกกัน)
+      ornaments: [
+        { id: 'bell', label: 'กระดิ่ง', icon: '🔔', imageUrl: '' },
+        { id: 'red-ball', label: 'ลูกบอลแดง', icon: '🔴', imageUrl: '' },
+        { id: 'blue-ball', label: 'ลูกบอลฟ้า', icon: '🔵', imageUrl: '' },
+        { id: 'candy-cane', label: 'ลูกอมโค้ง', icon: '🍬', imageUrl: '' },
+        { id: 'gift', label: 'กล่องของขวัญ', icon: '🎁', imageUrl: '' },
+        { id: 'star', label: 'ดาว', icon: '⭐', imageUrl: '' },
+        { id: 'sock', label: 'ถุงเท้า', icon: '🧦', imageUrl: '' },
+        { id: 'snowman', label: 'ตุ๊กตาหิมะ', icon: '⛄', imageUrl: '' }
+      ]
+    };
+
+    function addOrnamentOption(id, label, icon, imageUrl = '') {
+      if (!label || (!icon && !imageUrl)) return;
+      const cleanId = id || `${Date.now()}`;
+      CONFIG.ornaments = CONFIG.ornaments.filter((item) => item.id !== cleanId);
+      CONFIG.ornaments.push({ id: cleanId, label, icon: icon || '✨', imageUrl });
+      applyConfig();
+      renderOrnaments(getItems());
+    }
+
+    function removeOrnamentOption(idOrLabel) {
+      CONFIG.ornaments = CONFIG.ornaments.filter(
+        (item) => item.id !== idOrLabel && item.label !== idOrLabel
+      );
+      applyConfig();
+    }
+    // =========================================================
+
+    let selectedOrnamentKey = CONFIG.ornaments[0]?.id || 'bell';
+    let isAdminUnlocked = false;
+    let pendingViewItem = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedAudioFile = null;
+    let toastTimerId = null;
+    let pollTimerId = null;
+    let isSyncing = false;
+
+    function hasFirebaseConfigured() {
+      return Boolean(CONFIG.firebase && CONFIG.firebase.databaseURL && CONFIG.firebase.databaseURL.trim());
+    }
+
+    function buildFirebaseUrl(subPath = '') {
+      const base = CONFIG.firebase.databaseURL.trim().replace(/\/+$/, '');
+      const rootPath = (CONFIG.firebase.path || 'christmas_tree_messages').replace(/^\/+|\/+$/g, '');
+      const extra = subPath ? '/' + subPath.replace(/^\/+|\/+$/g, '') : '';
+      const query = CONFIG.firebase.authSecret
+        ? `?auth=${encodeURIComponent(CONFIG.firebase.authSecret.trim())}`
+        : '';
+      return `${base}/${rootPath}${extra}.json${query}`;
+    }
+
+    function setSyncPill(state, text) {
+      const pill = document.getElementById('syncPill');
+      const label = document.getElementById('syncText');
+      pill.classList.remove('offline', 'syncing');
+      if (state === 'offline') pill.classList.add('offline');
+      if (state === 'syncing') pill.classList.add('syncing');
+      label.textContent = text;
+    }
+
+    function bgFromUrlOrFallback(url, fallback) {
+      const clean = (url || '').trim();
+      if (!clean) return fallback;
+      return `url('${clean}') center / cover no-repeat, ${fallback}`;
+    }
+
+    function findOrnamentConfig(ornamentValue) {
+      return (
+        CONFIG.ornaments.find((o) => o.id === ornamentValue) ||
+        CONFIG.ornaments.find((o) => o.icon === ornamentValue) ||
+        CONFIG.ornaments.find((o) => o.imageUrl && o.imageUrl === ornamentValue) ||
+        CONFIG.ornaments[0] || { id: 'bell', label: 'กระดิ่ง', icon: '🔔', imageUrl: '' }
+      );
+    }
+
+    function renderOrnamentVisual(ornCfg) {
+      if (ornCfg && ornCfg.imageUrl && ornCfg.imageUrl.trim()) {
+        return `<img src="${ornCfg.imageUrl.trim()}" alt="${ornCfg.label || ''}">`;
+      }
+      return ornCfg?.icon || '🔔';
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toastNote');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyCurrentLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('คัดลอกลิงก์แล้ว'))
+          .catch(() => window.prompt('คัดลอกลิงก์:', url));
+      } else {
+        window.prompt('คัดลอกลิงก์:', url);
+      }
+    }
+
+    function getItems() {
+      try {
+        return JSON.parse(localStorage.getItem(CONFIG.storageKey) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(items));
+      } catch {
+        showToast('พื้นที่แคชในเครื่องเต็ม ลองลดขนาดไฟล์แนบ');
+      }
+    }
+
+    async function fetchFirebaseItems() {
+      const res = await fetch(buildFirebaseUrl(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      if (!raw || typeof raw !== 'object') return [];
+      return Object.entries(raw).map(([fbKey, val]) => ({
+        ...(val || {}),
+        id: (val && val.id) || fbKey,
+        fbKey
+      }));
+    }
+
+    async function pushFirebaseItem(item) {
+      const key = encodeURIComponent(item.id);
+      const res = await fetch(buildFirebaseUrl(key), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function deleteFirebaseItem(item) {
+      const targetKey = item.fbKey || item.id;
+      const res = await fetch(buildFirebaseUrl(encodeURIComponent(targetKey)), {
+        method: 'DELETE'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }
+
+    async function syncFromFirebase(showFeedback = false) {
+      if (!hasFirebaseConfigured()) {
+        renderOrnaments(getItems());
+        setSyncPill('offline', 'โหมดเครื่องเดียว (ยังไม่ได้ใส่ databaseURL)');
+        if (showFeedback) showToast('ใส่ databaseURL ของ Firebase ใน CONFIG ก่อนใช้งานข้ามเครื่อง');
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      setSyncPill('syncing', 'กำลังซิงค์ Firebase...');
+      try {
+        const items = await fetchFirebaseItems();
+        saveItems(items);
+        renderOrnaments(items);
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setSyncPill('online', `Firebase ออนไลน์ · ${now}`);
+        if (showFeedback) showToast('ซิงค์ข้อมูลจาก Firebase แล้ว');
+      } catch {
+        renderOrnaments(getItems());
+        setSyncPill('offline', 'เชื่อม Firebase ไม่ได้ (แสดงข้อมูลล่าสุด)');
+        if (showFeedback) showToast('ดึงข้อมูลจาก Firebase ไม่สำเร็จ');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function exportDataJson() {
+      if (!isAdminUnlocked) return;
+      const blob = new Blob([JSON.stringify(getItems(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'christmas-tree-messages.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function applyConfig() {
+      const root = document.documentElement;
+      const a = CONFIG.assets || {};
+
+      root.style.setProperty(
+        '--page-bg',
+        bgFromUrlOrFallback(a.pageBackgroundUrl, a.fallbackPageBackground || 'radial-gradient(circle at top, #13312b 0%, #07131a 75%)')
+      );
+      root.style.setProperty(
+        '--stage-bg',
+        bgFromUrlOrFallback(a.treeStageBackgroundUrl, a.fallbackTreeStageBackground || '#0b1920')
+      );
+      root.style.setProperty(
+        '--select-modal-bg',
+        bgFromUrlOrFallback(a.selectModalBackgroundUrl, a.fallbackSelectModalBackground || 'rgba(17, 29, 38, 0.96)')
+      );
+      root.style.setProperty(
+        '--admin-modal-bg',
+        bgFromUrlOrFallback(a.adminModalBackgroundUrl, a.fallbackAdminModalBackground || 'rgba(17, 29, 38, 0.96)')
+      );
+      root.style.setProperty(
+        '--attach-img-bg',
+        bgFromUrlOrFallback(a.attachImageBtnBgUrl, a.fallbackAttachImageBtnBg || 'rgba(15, 23, 42, 0.72)')
+      );
+      root.style.setProperty(
+        '--attach-audio-bg',
+        bgFromUrlOrFallback(a.attachAudioBtnBgUrl, a.fallbackAttachAudioBtnBg || 'rgba(15, 23, 42, 0.72)')
+      );
+
+      if (CONFIG.theme) {
+        if (CONFIG.theme.optionCardBackground) root.style.setProperty('--option-bg', CONFIG.theme.optionCardBackground);
+        if (CONFIG.theme.optionSelectedBackground) root.style.setProperty('--option-selected-bg', CONFIG.theme.optionSelectedBackground);
+        if (CONFIG.theme.optionSelectedBorder) root.style.setProperty('--option-selected-border', CONFIG.theme.optionSelectedBorder);
+      }
+
+      document.getElementById('pageTitle').textContent = CONFIG.tree.title;
+
+      const stage = document.getElementById('treeStage');
+      const customTreeImg = document.getElementById('treeCustomImg');
+      const treeUrl = (a.treeImageUrl || '').trim();
+      customTreeImg.style.width = (a.treeImageWidthPercent ?? 82) + '%';
+      customTreeImg.style.height = (a.treeImageHeightPercent ?? 86) + '%';
+
+      if (treeUrl) {
+        customTreeImg.src = treeUrl;
+        stage.classList.add('has-custom-tree');
+      } else {
+        customTreeImg.removeAttribute('src');
+        stage.classList.remove('has-custom-tree');
+        const colors = CONFIG.tree.tierColors || ['#15803d', '#166534', '#14532d'];
+        if (colors[0]) document.getElementById('svgTier1').setAttribute('fill', colors[0]);
+        if (colors[1]) document.getElementById('svgTier2').setAttribute('fill', colors[1]);
+        if (colors[2]) document.getElementById('svgTier3').setAttribute('fill', colors[2]);
+      }
+
+      const grid = document.getElementById('ornamentGrid');
+      grid.innerHTML = '';
+
+      if (!CONFIG.ornaments.some((o) => o.id === selectedOrnamentKey)) {
+        selectedOrnamentKey = CONFIG.ornaments[0]?.id || 'bell';
+      }
+
+      CONFIG.ornaments.forEach((item) => {
+        const btn = document.createElement('div');
+        const isSelected = item.id === selectedOrnamentKey;
+        btn.className = 'orn-item' + (isSelected ? ' selected' : '');
+        btn.dataset.ornId = item.id;
+        btn.innerHTML = `<span class="orn-icon">${renderOrnamentVisual(item)}</span><span class="orn-label">${item.label}</span>`;
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.orn-item').forEach((el) => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedOrnamentKey = item.id;
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.querySelectorAll('audio').forEach((a) => a.pause());
+    }
+
+    function handleAdminButton() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        updateAdminButton();
+      } else {
+        document.getElementById('adminCodeInput').value = '';
+        document.getElementById('adminStatus').textContent = '';
+        openModal('adminModal');
+      }
+    }
+
+    function updateAdminButton() {
+      const btn = document.getElementById('adminBtn');
+      const expBtn = document.getElementById('exportBtn');
+      if (isAdminUnlocked) {
+        btn.textContent = 'โหมดแอดมิน (ปลดล็อกแล้ว / คลิกเพื่อล็อก)';
+        btn.classList.add('unlocked');
+        expBtn.style.display = 'inline-flex';
+      } else {
+        btn.textContent = 'โหมดแอดมิน (ล็อกอยู่)';
+        btn.classList.remove('unlocked');
+        expBtn.style.display = 'none';
+      }
+    }
+
+    function verifyAdmin() {
+      const code = document.getElementById('adminCodeInput').value.trim();
+      if (code === CONFIG.staffKey) {
+        isAdminUnlocked = true;
+        updateAdminButton();
+        closeModal('adminModal');
+        if (pendingViewItem) {
+          const item = pendingViewItem;
+          pendingViewItem = null;
+          renderDetailModal(item);
+        }
+      } else {
+        document.getElementById('adminStatus').textContent = 'รหัสแอดมินไม่ถูกต้อง';
+      }
+    }
+
+    async function toggleRecording() {
+      const recBtn = document.getElementById('recBtn');
+      const recStatus = document.getElementById('recStatus');
+      const preview = document.getElementById('recPreview');
+
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            recordedAudioFile = new File([blob], `voice_${Date.now()}.webm`, { type: blob.type });
+            preview.src = URL.createObjectURL(blob);
+            preview.style.display = 'block';
+            recStatus.textContent = 'บันทึกเสียงเรียบร้อยแล้ว';
+            stream.getTracks().forEach((t) => t.stop());
+          };
+          mediaRecorder.start();
+          recBtn.textContent = 'หยุดอัดเสียง';
+          recStatus.textContent = 'กำลังอัดเสียง...';
+        } catch {
+          recStatus.textContent = 'ไม่สามารถเข้าถึงไมโครโฟนได้';
+        }
+      } else {
+        mediaRecorder.stop();
+        recBtn.textContent = 'เริ่มอัดเสียง';
+      }
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function randomTreePosition() {
+      const minY = CONFIG.tree.minTopPercent ?? 22;
+      const maxY = CONFIG.tree.maxTopPercent ?? 84;
+      const centerX = CONFIG.tree.centerXPercent ?? 50;
+      const maxHalf = CONFIG.tree.maxHalfWidthPercent ?? 34;
+
+      const posY = Math.random() * (maxY - minY) + minY;
+      const ratio = (posY - minY) / Math.max(1, maxY - minY);
+      const spread = Math.max(6, maxHalf * (0.25 + 0.75 * ratio));
+      const rawX = centerX + (Math.random() * spread * 2 - spread);
+      const posX = Math.min(90, Math.max(10, rawX));
+
+      return { posX: posX.toFixed(1), posY: posY.toFixed(1) };
+    }
+
+    async function submitOrnament() {
+      const name = document.getElementById('senderName').value.trim();
+      const message = document.getElementById('senderMsg').value.trim();
+      const imgFile = document.getElementById('senderImg').files[0] || null;
+      const audioFile = document.getElementById('senderAudioFile').files[0] || recordedAudioFile || null;
+      const statusEl = document.getElementById('formStatus');
+      const saveBtn = document.getElementById('saveBtn');
+
+      if (!name) {
+        statusEl.textContent = 'กรุณากรอกชื่อผู้ส่งก่อนบันทึก';
+        return;
+      }
+      if (!message && !imgFile && !audioFile) {
+        statusEl.textContent = 'กรุณาใส่ข้อความ แนบรูปภาพ หรือแนบเสียงอย่างน้อย 1 อย่าง';
+        return;
+      }
+
+      statusEl.textContent = '';
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'กำลังบันทึก...';
+
+      try {
+        const pos = randomTreePosition();
+        const chosenOrn = findOrnamentConfig(selectedOrnamentKey);
+        const itemId = 'orn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+        const newItem = {
+          id: itemId,
+          fbKey: itemId,
+          name,
+          ornamentId: chosenOrn.id,
+          ornament: chosenOrn.icon,
+          message,
+          imageUrl: imgFile ? await fileToDataUrl(imgFile) : '',
+          audioUrl: audioFile ? await fileToDataUrl(audioFile) : '',
+          posX: pos.posX,
+          posY: pos.posY,
+          createdAt: Date.now()
+        };
+
+        if (hasFirebaseConfigured()) {
+          await pushFirebaseItem(newItem);
+          const updated = await fetchFirebaseItems();
+          saveItems(updated);
+          renderOrnaments(updated);
+          showToast('วางของตกแต่งบน Firebase แล้ว');
+        } else {
+          const items = getItems();
+          items.push(newItem);
+          saveItems(items);
+          renderOrnaments(items);
+          showToast('วางของตกแต่งบนต้นสนแล้ว');
+        }
+
+        resetForm();
+        closeModal('formModal');
+      } catch {
+        statusEl.textContent = 'บันทึกขึ้น Firebase ไม่สำเร็จ ลองตรวจสอบ URL และ Rules';
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'บันทึกชื่อและวางบนต้นสน';
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('senderName').value = '';
+      document.getElementById('senderMsg').value = '';
+      document.getElementById('senderImg').value = '';
+      document.getElementById('senderAudioFile').value = '';
+      document.getElementById('recPreview').style.display = 'none';
+      document.getElementById('recPreview').src = '';
+      document.getElementById('recStatus').textContent = '';
+      document.getElementById('formStatus').textContent = '';
+      recordedAudioFile = null;
+    }
+
+    function renderOrnaments(items) {
+      const stage = document.getElementById('treeStage');
+      stage.querySelectorAll('.ornament').forEach((el) => el.remove());
+
+      items.forEach((item, index) => {
+        const ornCfg = findOrnamentConfig(item.ornamentId || item.ornament);
+        const el = document.createElement('div');
+        el.className = 'ornament';
+        el.innerHTML = renderOrnamentVisual(ornCfg);
+        el.style.left = (item.posX || 50) + '%';
+        el.style.top = (item.posY || 50) + '%';
+        el.style.animationDelay = ((index % 6) * 0.35) + 's';
+        el.title = `ของตกแต่งจาก ${item.name}`;
+        el.addEventListener('click', () => handleOrnamentClick(item));
+        stage.appendChild(el);
+      });
+    }
+
+    function handleOrnamentClick(item) {
+      const ornCfg = findOrnamentConfig(item.ornamentId || item.ornament);
+      const badgeText = ornCfg?.icon || '🎁';
+      if (!isAdminUnlocked) {
+        pendingViewItem = item;
+        document.getElementById('detailTitle').textContent = `${badgeText} จาก: ${item.name}`;
+        document.getElementById('detailBody').innerHTML = `
+          <div class="locked-card">
+            เนื้อหาข้อความ รูปภาพ และเสียงถูกจำกัดไว้สำหรับผู้ที่มีรหัสแอดมินเท่านั้น
+            <br><br>
+            <button type="button" class="btn-primary" onclick="closeModal('detailModal'); document.getElementById('adminCodeInput').value=''; document.getElementById('adminStatus').textContent=''; openModal('adminModal');">
+              กรอกรหัสแอดมินเพื่อเปิดดู
+            </button>
+          </div>
+        `;
+        openModal('detailModal');
+        return;
+      }
+      renderDetailModal(item);
+    }
+
+    function renderDetailModal(item) {
+      const ornCfg = findOrnamentConfig(item.ornamentId || item.ornament);
+      const badgeText = ornCfg?.icon || '🎁';
+      document.getElementById('detailTitle').textContent = `${badgeText} จาก: ${item.name}`;
+      const body = document.getElementById('detailBody');
+      body.innerHTML = '';
+
+      if (item.message) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'content-card';
+        msgDiv.textContent = item.message;
+        body.appendChild(msgDiv);
+      }
+
+      if (item.imageUrl) {
+        const img = document.createElement('img');
+        img.className = 'preview-media';
+        img.src = item.imageUrl;
+        img.alt = `ภาพจาก ${item.name}`;
+        body.appendChild(img);
+      }
+
+      if (item.audioUrl) {
+        const audio = document.createElement('audio');
+        audio.className = 'preview-media';
+        audio.controls = true;
+        audio.src = item.audioUrl;
+        body.appendChild(audio);
+      }
+
+      if (!item.message && !item.imageUrl && !item.audioUrl) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'content-card';
+        emptyDiv.textContent = 'ไม่มีข้อความ รูปภาพ หรือไฟล์เสียงแนบมา';
+        body.appendChild(emptyDiv);
+      }
+
+      if (isAdminUnlocked) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = 'ลบข้อความและของตกแต่งนี้';
+        delBtn.addEventListener('click', async () => {
+          if (!confirm(`ต้องการลบรายการของ "${item.name}" ออกจากต้นสนใช่หรือไม่?`)) return;
+          delBtn.disabled = true;
+          delBtn.textContent = 'กำลังลบ...';
+          try {
+            if (hasFirebaseConfigured()) {
+              await deleteFirebaseItem(item);
+              const updated = await fetchFirebaseItems();
+              saveItems(updated);
+              renderOrnaments(updated);
+            } else {
+              const updated = getItems().filter((entry) => entry.id !== item.id);
+              saveItems(updated);
+              renderOrnaments(updated);
+            }
+            closeModal('detailModal');
+            showToast('ลบรายการเรียบร้อยแล้ว');
+          } catch {
+            alert('ลบไม่สำเร็จ');
+            delBtn.disabled = false;
+            delBtn.textContent = 'ลบข้อความและของตกแต่งนี้';
+          }
+        });
+        body.appendChild(delBtn);
+      }
+
+      openModal('detailModal');
+    }
+
+    function startPolling() {
+      clearInterval(pollTimerId);
+      const ms = Number(CONFIG.firebase.pollIntervalMs) || 6000;
+      pollTimerId = setInterval(() => {
+        if (!document.hidden && hasFirebaseConfigured()) {
+          syncFromFirebase(false);
+        }
+      }, ms);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyConfig();
+      updateAdminButton();
+      const cached = getItems();
+      if (cached.length > 0) renderOrnaments(cached);
+      syncFromFirebase(false);
+      startPolling();
+    });
+  </script>
+</body>
+</html>
