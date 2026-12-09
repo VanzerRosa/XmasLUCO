@@ -24,7 +24,7 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.14);
-      --ornament-size: 54px;
+      --ornament-size: 56px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +41,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 40px;
+      padding: 18px 14px 48px;
       overflow-x: hidden;
     }
 
@@ -118,6 +118,21 @@
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
+    .btn-secondary {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-secondary:hover { background: rgba(245, 158, 11, 0.32); }
+
     .btn-admin {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
@@ -149,17 +164,56 @@
       width: 100%;
     }
 
+    /* แถบควบคุมระหว่างโหมดลากวางตำแหน่งบนต้นสน */
+    .placement-bar {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: min(95vw, 540px);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .placement-bar.active { display: flex; }
+
+    .placement-hint {
+      font-size: 0.88rem;
+      color: #fde68a;
+      margin: 0;
+    }
+
+    .placement-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* 4) ขยายขนาดต้นไม้หลักให้ใหญ่ขึ้น */
     .tree-stage {
       position: relative;
-      width: min(92vw, 420px);
-      height: min(118vw, 540px);
-      border-radius: 20px;
+      width: min(95vw, 540px);
+      height: min(124vw, 700px);
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--stage-bg);
       background-size: cover;
       background-position: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+      touch-action: pan-y;
+    }
+
+    .tree-stage.placement-mode,
+    .tree-stage.admin-drag-ready {
+      border-color: rgba(245, 158, 11, 0.6);
     }
 
     .tree-svg {
@@ -175,8 +229,8 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 82%;
-      height: 86%;
+      width: 90%;
+      height: 94%;
       object-fit: contain;
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -197,8 +251,9 @@
       transform: translate(-50%, -50%);
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
       filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.72));
-      transition: transform 0.18s ease;
+      transition: transform 0.18s ease, left 0.25s ease, top 0.25s ease;
       animation: sway 3.2s ease-in-out infinite;
     }
 
@@ -209,7 +264,60 @@
       pointer-events: none;
     }
 
-    .ornament:hover { transform: translate(-50%, -50%) scale(1.25); z-index: 20; }
+    .ornament:hover { transform: translate(-50%, -50%) scale(1.2); z-index: 20; }
+
+    /* โหมดแอดมินย้ายจุดวางได้ */
+    .ornament.admin-draggable {
+      cursor: grab;
+      touch-action: none;
+      outline: 2px dashed rgba(16, 185, 129, 0.55);
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+
+    .ornament.admin-draggable:active,
+    .ornament.dragging {
+      cursor: grabbing;
+      animation: none !important;
+      transition: none !important;
+      transform: translate(-50%, -50%) scale(1.25);
+      z-index: 50;
+    }
+
+    /* ตัวอย่างของตกแต่งสำหรับผู้เลือกให้ลากวางก่อนกดยืนยัน */
+    .ornament.draft-preview {
+      cursor: grab;
+      touch-action: none;
+      animation: none !important;
+      transition: none !important;
+      z-index: 60;
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.75);
+    }
+
+    .ornament.draft-preview.overlap-warning {
+      outline-color: #ef4444;
+      background: rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.85);
+    }
+
+    .draft-badge {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
 
     @keyframes sway {
       0%, 100% { margin-top: 0; }
@@ -384,7 +492,7 @@
 
   <div class="header">
     <h1 id="pageTitle">ต้นคริสต์มาสของลูโค</h1>
-    <p class="subtitle">กดเลือกของตกแต่ง ฝากข้อความ ภาพ หรือเสียง แล้ววางบนต้นสนได้ทันที</p>
+    <p class="subtitle">กดเลือกของตกแต่ง ฝากข้อความ ภาพ หรือเสียง แล้วลากวางบนต้นสนได้ทันที</p>
   </div>
 
   <div class="info-bar">
@@ -394,12 +502,31 @@
     </div>
     <button type="button" class="btn-ghost" onclick="syncFromFirebase(true)">ซิงค์ข้อมูล</button>
     <button type="button" class="btn-ghost" onclick="copyCurrentLink()">คัดลอกลิงก์</button>
+    <button type="button" class="btn-ghost" id="resolveOverlapBtn" style="display: none;" onclick="resolveAllOverlaps(true)">จัดระเบียบไม่ให้ซ้อนกัน</button>
     <button type="button" class="btn-ghost" id="exportBtn" style="display: none;" onclick="exportDataJson()">สำรองข้อมูล (.json)</button>
   </div>
 
   <div class="top-bar">
-    <button class="btn-primary" onclick="openModal('formModal')">เลือกของตกแต่ง & ฝากข้อความ</button>
+    <button class="btn-primary" id="openFormBtn" onclick="openFormForNewDraft()">เลือกของตกแต่ง & ฝากข้อความ</button>
     <button class="btn-admin" id="adminBtn" onclick="handleAdminButton()">เป็นลูโคจริงไหมคะ</button>
+  </div>
+
+  <!-- แถบควบคุมตอนลากเลือกจุดวางบนต้นสนก่อนกดยืนยัน -->
+  <div class="placement-bar" id="placementBar">
+    <p class="placement-hint" id="placementHint">
+      ใช้นิ้วหรือเมาส์ลากของตกแต่งไปวางในจุดที่ต้องการบนต้นสน (ระบบจะเว้นระยะไม่ให้ซ้อนกับชิ้นอื่นอัตโนมัติ)
+    </p>
+    <div class="placement-actions">
+      <button type="button" class="btn-primary" id="confirmPlaceBtn" onclick="confirmAndSubmitDraft()">
+        ยืนยันตำแหน่งและแขวนบนต้นสน
+      </button>
+      <button type="button" class="btn-secondary" onclick="backToFormFromPlacement()">
+        แก้ไขข้อความ
+      </button>
+      <button type="button" class="btn-ghost" onclick="cancelDraftPlacement()">
+        ยกเลิก
+      </button>
+    </div>
   </div>
 
   <div class="tree-stage" id="treeStage">
@@ -443,8 +570,8 @@
       <audio id="recPreview" class="preview-media" controls style="display: none;"></audio>
 
       <div class="status-text" id="formStatus"></div>
-      <button type="button" class="btn-primary" id="saveBtn" style="width: 100%; margin-top: 10px;" onclick="submitOrnament()">
-        บันทึกชื่อและวางบนต้นสน
+      <button type="button" class="btn-primary" id="saveBtn" style="width: 100%; margin-top: 10px;" onclick="proceedToPlacement()">
+        ถัดไป: ลากเลือกจุดวางบนต้นสน
       </button>
     </div>
   </div>
@@ -454,7 +581,7 @@
       <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
       <h3 style="margin: 0 0 6px;">ยืนยันว่าเป็นลูโค</h3>
       <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
-        กรอกรหัสเพื่อเปิดดูข้อความ รูปภาพ เสียง และลบข้อความได้
+        กรอกรหัสเพื่อเปิดดูข้อความ รูปภาพ เสียง ย้ายตำแหน่ง และลบข้อความได้
       </p>
       <label for="adminCodeInput">รหัสสำหรับลูโค</label>
       <input type="password" id="adminCodeInput" placeholder="กรอกรหัส">
@@ -491,32 +618,26 @@
       },
 
       assets: {
-        // 1) พื้นหลังหน้าเว็บ
         pageBackgroundUrl: '',
         fallbackPageBackground: 'radial-gradient(circle at top, #13312b 0%, #07131a 75%)',
 
-        // 2) ฉากต้นสน
         treeStageBackgroundUrl: '',
         fallbackTreeStageBackground: '#0b1920',
 
-        // 3) ต้นสน -> tree
+        // 4) ขยายขนาดรูปต้นสนหลักให้เต็มพื้นที่มากขึ้น
         treeImageUrl: './tree.png',
-        treeImageWidthPercent: 84,
-        treeImageHeightPercent: 88,
+        treeImageWidthPercent: 92,
+        treeImageHeightPercent: 95,
 
-        // 4) Pop-up เลือกของตกแต่ง -> Popup pick
         selectModalBackgroundUrl: './Popup pick.png',
         fallbackSelectModalBackground: 'rgba(17, 29, 38, 0.96)',
 
-        // 5) Pop-up โหมดแอดมิน -> Popup admin
         adminModalBackgroundUrl: './Popup admin.png',
         fallbackAdminModalBackground: 'rgba(17, 29, 38, 0.96)',
 
-        // 7) Pop-up ปุ่มแนบรูปภาพ -> PopUp Picture
         attachImageBtnBgUrl: './PopUp Picture.png',
         fallbackAttachImageBtnBg: 'rgba(15, 23, 42, 0.72)',
 
-        // 8) Pop-up ปุ่มแนบเสียง -> PopUp Voice - Copy
         attachAudioBtnBgUrl: './PopUp Voice - Copy.png',
         fallbackAttachAudioBtnBg: 'rgba(15, 23, 42, 0.72)'
       },
@@ -530,14 +651,15 @@
       tree: {
         title: 'ต้นคริสต์มาสของลูโค',
         tierColors: ['#15803d', '#166534', '#14532d'],
-        ornamentSizePx: 54,
-        minTopPercent: 25,
-        maxTopPercent: 78,
+        ornamentSizePx: 56,
+        minTopPercent: 18,
+        maxTopPercent: 84,
         centerXPercent: 50,
-        maxHalfWidthPercent: 26
+        maxHalfWidthPercent: 34,
+        // 3) ระยะห่างขั้นต่ำ (พิกเซล) ห้ามของตกแต่งซ้อนทับกัน
+        minDistancePx: 54
       },
 
-      // 6) ของตกแต่ง โบว์ ดอกไม้ เพชร และกระดิ่ง (Bell)
       ornaments: [
         { id: 'bow', label: 'โบว์', icon: '🎀', imageUrl: './Bow.png' },
         { id: 'flower', label: 'ดอกไม้', icon: '🌸', imageUrl: './Flower.png' },
@@ -572,6 +694,8 @@
     let toastTimerId = null;
     let pollTimerId = null;
     let isSyncing = false;
+    let isDraggingOrnament = false;
+    let draftPlacement = null; // เก็บข้อมูลฉบับร่างขณะกำลังลากเลือกจุดวางก่อนกดยืนยัน
 
     function encodeAssetUrl(url) {
       const clean = (url || '').trim();
@@ -651,7 +775,7 @@
       const candidates = buildExtensionFallbacks(ornCfg?.imageUrl);
       if (candidates.length > 0) {
         const encodedList = JSON.stringify(candidates).replace(/"/g, '&quot;');
-        const safeIcon = (ornCfg?.icon || '🎀').replace(/'/g, "\\'");
+        const safeIcon = (ornCfg?.icon || '🎀').replace(/'/g, "\'");
         return `<img src="${candidates[0]}" alt="${ornCfg.label || ''}" data-fallbacks="${encodedList}" data-fb-idx="0" onerror="handleSmartImgError(this, '${safeIcon}')">`;
       }
       return ornCfg?.icon || '🎀';
@@ -662,7 +786,7 @@
       el.textContent = text;
       el.classList.add('show');
       clearTimeout(toastTimerId);
-      toastTimerId = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimerId = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function copyCurrentLink() {
@@ -691,6 +815,200 @@
         showToast('พื้นที่แคชในเครื่องเต็ม ลองลดขนาดไฟล์แนบ');
       }
     }
+
+    // =========================================================
+    // ระบบป้องกันการซ้อนทับ & จัดระเบียบของตกแต่งที่มีอยู่ (ข้อ 3)
+    // =========================================================
+    function getStageDimensions() {
+      const stage = document.getElementById('treeStage');
+      const rect = stage.getBoundingClientRect();
+      return {
+        width: rect.width > 50 ? rect.width : 460,
+        height: rect.height > 50 ? rect.height : 600
+      };
+    }
+
+    function getMinDistancePx() {
+      const ornSize = Number(CONFIG.tree?.ornamentSizePx) || 56;
+      return Math.max(Number(CONFIG.tree?.minDistancePx) || 54, ornSize * 0.92);
+    }
+
+    function getTreeBoundsAtY(yPct) {
+      const minY = CONFIG.tree.minTopPercent ?? 18;
+      const maxY = CONFIG.tree.maxTopPercent ?? 84;
+      const centerX = CONFIG.tree.centerXPercent ?? 50;
+      const maxHalf = CONFIG.tree.maxHalfWidthPercent ?? 34;
+
+      const clampedY = Math.min(92, Math.max(8, Number(yPct) || 50));
+      const ratio = Math.min(1, Math.max(0, (clampedY - minY) / Math.max(1, maxY - minY)));
+      const halfSpread = Math.max(8, maxHalf * (0.24 + 0.76 * ratio));
+      return {
+        minX: Math.max(10, centerX - halfSpread),
+        maxX: Math.min(90, centerX + halfSpread),
+        minY: 10,
+        maxY: 90
+      };
+    }
+
+    function clampPositionToStage(xPct, yPct) {
+      const x = Math.min(92, Math.max(8, Number(xPct) || 50));
+      const y = Math.min(92, Math.max(8, Number(yPct) || 50));
+      return {
+        posX: Number(x.toFixed(1)),
+        posY: Number(y.toFixed(1))
+      };
+    }
+
+    function distancePxBetween(x1, y1, x2, y2, dims) {
+      const dx = ((Number(x1) - Number(x2)) / 100) * dims.width;
+      const dy = ((Number(y1) - Number(y2)) / 100) * dims.height;
+      return Math.hypot(dx, dy);
+    }
+
+    function hasOverlapAt(xPct, yPct, otherItems, ignoreId = null) {
+      const dims = getStageDimensions();
+      const minDist = getMinDistancePx();
+      for (const item of otherItems) {
+        if (ignoreId && item.id === ignoreId) continue;
+        const dist = distancePxBetween(xPct, yPct, item.posX ?? 50, item.posY ?? 50, dims);
+        if (dist < minDist) return true;
+      }
+      return false;
+    }
+
+    // หาจุดว่างใกล้จุดที่ต้องการที่สุดโดยไม่ให้ซ้อนทับกับรายการอื่น
+    function findNearestFreeSpot(targetX, targetY, otherItems, ignoreId = null, preferInsideTree = false) {
+      const dims = getStageDimensions();
+      const minDist = getMinDistancePx();
+      const start = clampPositionToStage(targetX, targetY);
+
+      if (!hasOverlapAt(start.posX, start.posY, otherItems, ignoreId)) {
+        return start;
+      }
+
+      const maxRadiusPx = Math.max(dims.width, dims.height);
+      for (let r = 8; r <= maxRadiusPx; r += 8) {
+        const steps = Math.max(16, Math.round((2 * Math.PI * r) / 10));
+        for (let i = 0; i < steps; i++) {
+          const angle = (i / steps) * Math.PI * 2;
+          const candX = start.posX + ((Math.cos(angle) * r) / dims.width) * 100;
+          const candY = start.posY + ((Math.sin(angle) * r) / dims.height) * 100;
+
+          if (candX < 9 || candX > 91 || candY < 9 || candY > 91) continue;
+          if (preferInsideTree) {
+            const bounds = getTreeBoundsAtY(candY);
+            if (candX < bounds.minX || candX > bounds.maxX) continue;
+          }
+
+          if (!hasOverlapAt(candX, candY, otherItems, ignoreId)) {
+            return {
+              posX: Number(candX.toFixed(1)),
+              posY: Number(candY.toFixed(1))
+            };
+          }
+        }
+      }
+
+      return start;
+    }
+
+    // แยกของตกแต่งที่ซ้อนทับกันอยู่ให้กระจายออกไม่ทับกัน
+    function separateOverlappingItems(items) {
+      if (!Array.isArray(items) || items.length <= 1) {
+        return { items, changedIds: new Set() };
+      }
+
+      const cloned = items.map((item) => ({
+        ...item,
+        posX: Number(item.posX ?? 50),
+        posY: Number(item.posY ?? 50)
+      }));
+
+      const dims = getStageDimensions();
+      const minDist = getMinDistancePx();
+      const changedIds = new Set();
+
+      // ขั้นที่ 1: ผลักคู่ที่ซ้อนกันออกจากกันอย่างนุ่มนวล
+      for (let iter = 0; iter < 50; iter++) {
+        let movedInPass = false;
+        for (let i = 0; i < cloned.length; i++) {
+          for (let j = i + 1; j < cloned.length; j++) {
+            const a = cloned[i];
+            const b = cloned[j];
+            let dxPx = ((b.posX - a.posX) / 100) * dims.width;
+            let dyPx = ((b.posY - a.posY) / 100) * dims.height;
+            let dist = Math.hypot(dxPx, dyPx);
+
+            if (dist < minDist) {
+              movedInPass = true;
+              if (dist < 0.5) {
+                const angle = ((i + 1) * 2.39996) % (Math.PI * 2);
+                dxPx = Math.cos(angle);
+                dyPx = Math.sin(angle);
+                dist = 1;
+              }
+              const overlap = (minDist - dist) / 2 + 1.5;
+              const ux = dxPx / dist;
+              const uy = dyPx / dist;
+
+              const shiftXPct = ((ux * overlap) / dims.width) * 100;
+              const shiftYPct = ((uy * overlap) / dims.height) * 100;
+
+              a.posX = Math.min(90, Math.max(10, a.posX - shiftXPct));
+              a.posY = Math.min(90, Math.max(10, a.posY - shiftYPct));
+              b.posX = Math.min(90, Math.max(10, b.posX + shiftXPct));
+              b.posY = Math.min(90, Math.max(10, b.posY + shiftYPct));
+
+              changedIds.add(a.id);
+              changedIds.add(b.id);
+            }
+          }
+        }
+        if (!movedInPass) break;
+      }
+
+      // ขั้นที่ 2: ตรวจสอบซ้ำแต่ละชิ้น ถ้ายังมีชิ้นใดซ้อนอยู่ให้หาจุดว่างใกล้สุด
+      const placed = [];
+      for (const item of cloned) {
+        if (hasOverlapAt(item.posX, item.posY, placed)) {
+          const spot = findNearestFreeSpot(item.posX, item.posY, placed, null, false);
+          item.posX = spot.posX;
+          item.posY = spot.posY;
+          changedIds.add(item.id);
+        } else {
+          item.posX = Number(item.posX.toFixed(1));
+          item.posY = Number(item.posY.toFixed(1));
+        }
+        placed.push(item);
+      }
+
+      return { items: placed, changedIds };
+    }
+
+    async function resolveAllOverlaps(manualTrigger = false) {
+      const current = getItems();
+      const { items: separated, changedIds } = separateOverlappingItems(current);
+      if (changedIds.size === 0) {
+        if (manualTrigger) showToast('ของตกแต่งทั้งหมดเว้นระยะไม่ซ้อนกันแล้ว');
+        return;
+      }
+
+      saveItems(separated);
+      renderOrnaments(separated);
+
+      if (hasFirebaseConfigured()) {
+        try {
+          const changedItems = separated.filter((it) => changedIds.has(it.id));
+          await Promise.all(changedItems.map((it) => pushFirebaseItem(it)));
+          if (manualTrigger) showToast(`ย้ายของตกแต่งที่ซ้อนกัน ${changedItems.length} ชิ้นเรียบร้อยแล้ว`);
+        } catch {
+          if (manualTrigger) showToast('จัดตำแหน่งบนหน้าจอแล้ว แต่บันทึกขึ้น Firebase ไม่สำเร็จ');
+        }
+      } else if (manualTrigger) {
+        showToast(`ย้ายของตกแต่งที่ซ้อนกัน ${changedIds.size} ชิ้นเรียบร้อยแล้ว`);
+      }
+    }
+    // =========================================================
 
     async function fetchFirebaseItems() {
       const res = await fetch(buildFirebaseUrl(), { cache: 'no-store' });
@@ -724,8 +1042,11 @@
     }
 
     async function syncFromFirebase(showFeedback = false) {
+      if (isDraggingOrnament) return;
       if (!hasFirebaseConfigured()) {
-        renderOrnaments(getItems());
+        const { items: cleanLocal } = separateOverlappingItems(getItems());
+        saveItems(cleanLocal);
+        renderOrnaments(cleanLocal);
         setSyncPill('offline', 'โหมดเครื่องเดียว (ยังไม่ได้ใส่ databaseURL)');
         if (showFeedback) showToast('ใส่ databaseURL ของ Firebase ใน CONFIG ก่อนใช้งานข้ามเครื่อง');
         return;
@@ -734,9 +1055,17 @@
       isSyncing = true;
       setSyncPill('syncing', 'กำลังซิงค์ Firebase...');
       try {
-        const items = await fetchFirebaseItems();
-        saveItems(items);
-        renderOrnaments(items);
+        const fetched = await fetchFirebaseItems();
+        // แยกของที่ซ้อนกันอยู่โดยอัตโนมัติ และถ้าเป็นแอดมินจะอัปเดตพิกัดใหม่ขึ้น Firebase ให้ด้วย
+        const { items: cleanItems, changedIds } = separateOverlappingItems(fetched);
+        saveItems(cleanItems);
+        renderOrnaments(cleanItems);
+
+        if (isAdminUnlocked && changedIds.size > 0) {
+          const toUpdate = cleanItems.filter((it) => changedIds.has(it.id));
+          await Promise.all(toUpdate.map((it) => pushFirebaseItem(it)));
+        }
+
         const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSyncPill('online', `Firebase ออนไลน์ · ${now}`);
         if (showFeedback) showToast('ซิงค์ข้อมูลจาก Firebase แล้ว');
@@ -764,7 +1093,7 @@
       const a = CONFIG.assets || {};
 
       if (CONFIG.tree?.ornamentSizePx) {
-        root.style.setProperty('--ornament-size', `${Number(CONFIG.tree.ornamentSizePx) || 54}px`);
+        root.style.setProperty('--ornament-size', `${Number(CONFIG.tree.ornamentSizePx) || 56}px`);
       }
 
       root.style.setProperty(
@@ -803,8 +1132,8 @@
       const stage = document.getElementById('treeStage');
       const customTreeImg = document.getElementById('treeCustomImg');
       const treeCandidates = buildExtensionFallbacks(a.treeImageUrl);
-      customTreeImg.style.width = (a.treeImageWidthPercent ?? 84) + '%';
-      customTreeImg.style.height = (a.treeImageHeightPercent ?? 88) + '%';
+      customTreeImg.style.width = (a.treeImageWidthPercent ?? 92) + '%';
+      customTreeImg.style.height = (a.treeImageHeightPercent ?? 95) + '%';
 
       const colors = CONFIG.tree.tierColors || ['#15803d', '#166534', '#14532d'];
       if (colors[0]) document.getElementById('svgTier1').setAttribute('fill', colors[0]);
@@ -839,6 +1168,10 @@
           grid.querySelectorAll('.orn-item').forEach((el) => el.classList.remove('selected'));
           btn.classList.add('selected');
           selectedOrnamentKey = item.id;
+          if (draftPlacement) {
+            draftPlacement.ornamentId = item.id;
+            renderDraftPreview();
+          }
         });
         grid.appendChild(btn);
       });
@@ -854,6 +1187,7 @@
       if (isAdminUnlocked) {
         isAdminUnlocked = false;
         updateAdminButton();
+        renderOrnaments(getItems());
       } else {
         document.getElementById('adminCodeInput').value = '';
         document.getElementById('adminStatus').textContent = '';
@@ -864,14 +1198,21 @@
     function updateAdminButton() {
       const btn = document.getElementById('adminBtn');
       const expBtn = document.getElementById('exportBtn');
+      const resolveBtn = document.getElementById('resolveOverlapBtn');
+      const stage = document.getElementById('treeStage');
+
       if (isAdminUnlocked) {
-        btn.textContent = 'ตัวจริงสิวะ';
+        btn.textContent = 'ตัวจริงสิวะ (ลากย้ายของได้)';
         btn.classList.add('unlocked');
         expBtn.style.display = 'inline-flex';
+        resolveBtn.style.display = 'inline-flex';
+        stage.classList.add('admin-drag-ready');
       } else {
-        btn.textContent = 'ลูโคจริงไหมคะ';
+        btn.textContent = 'เป็นลูโคจริงไหมคะ';
         btn.classList.remove('unlocked');
         expBtn.style.display = 'none';
+        resolveBtn.style.display = 'none';
+        stage.classList.remove('admin-drag-ready');
       }
     }
 
@@ -881,6 +1222,9 @@
         isAdminUnlocked = true;
         updateAdminButton();
         closeModal('adminModal');
+        renderOrnaments(getItems());
+        resolveAllOverlaps(false);
+        showToast('ปลดล็อกโหมดลูโคแล้ว สามารถลากย้ายของตกแต่งได้');
         if (pendingViewItem) {
           const item = pendingViewItem;
           pendingViewItem = null;
@@ -931,31 +1275,41 @@
       });
     }
 
-    function randomTreePosition() {
-      const minY = CONFIG.tree.minTopPercent ?? 25;
-      const maxY = CONFIG.tree.maxTopPercent ?? 78;
+    function randomTreePosition(existingItems = []) {
+      const minY = CONFIG.tree.minTopPercent ?? 18;
+      const maxY = CONFIG.tree.maxTopPercent ?? 84;
       const centerX = CONFIG.tree.centerXPercent ?? 50;
-      const maxHalf = CONFIG.tree.maxHalfWidthPercent ?? 26;
+      const maxHalf = CONFIG.tree.maxHalfWidthPercent ?? 34;
 
       const posY = Math.random() * (maxY - minY) + minY;
       const ratio = (posY - minY) / Math.max(1, maxY - minY);
-      const spread = Math.max(5, maxHalf * (0.18 + 0.82 * ratio));
+      const spread = Math.max(8, maxHalf * (0.24 + 0.76 * ratio));
       const rawX = centerX + (Math.random() * spread * 2 - spread);
-      const posX = Math.min(82, Math.max(18, rawX));
+      const clamped = clampPositionToStage(rawX, posY);
 
-      return { posX: posX.toFixed(1), posY: posY.toFixed(1) };
+      return findNearestFreeSpot(clamped.posX, clamped.posY, existingItems, null, true);
     }
 
-    async function submitOrnament() {
+    // =========================================================
+    // 1) ระบบลากวางตำแหน่งด้วยนิ้วหรือเมาส์ก่อนกดยืนยัน
+    // =========================================================
+    function openFormForNewDraft() {
+      if (draftPlacement) {
+        backToFormFromPlacement();
+        return;
+      }
+      openModal('formModal');
+    }
+
+    function proceedToPlacement() {
       const name = document.getElementById('senderName').value.trim();
       const message = document.getElementById('senderMsg').value.trim();
       const imgFile = document.getElementById('senderImg').files[0] || null;
       const audioFile = document.getElementById('senderAudioFile').files[0] || recordedAudioFile || null;
       const statusEl = document.getElementById('formStatus');
-      const saveBtn = document.getElementById('saveBtn');
 
       if (!name) {
-        statusEl.textContent = 'กรุณากรอกชื่อผู้ส่งก่อนบันทึก';
+        statusEl.textContent = 'กรุณากรอกชื่อผู้ส่งก่อนไปต่อ';
         return;
       }
       if (!message && !imgFile && !audioFile) {
@@ -964,25 +1318,128 @@
       }
 
       statusEl.textContent = '';
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'กำลังบันทึก...';
+
+      const existingItems = getItems();
+      const initialPos = draftPlacement
+        ? findNearestFreeSpot(draftPlacement.posX, draftPlacement.posY, existingItems, null, false)
+        : randomTreePosition(existingItems);
+
+      draftPlacement = {
+        name,
+        message,
+        imgFile,
+        audioFile,
+        ornamentId: selectedOrnamentKey,
+        posX: initialPos.posX,
+        posY: initialPos.posY
+      };
+
+      closeModal('formModal');
+      enterPlacementMode();
+    }
+
+    function enterPlacementMode() {
+      const bar = document.getElementById('placementBar');
+      const stage = document.getElementById('treeStage');
+      bar.classList.add('active');
+      stage.classList.add('placement-mode');
+      renderDraftPreview();
+      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function exitPlacementMode() {
+      const bar = document.getElementById('placementBar');
+      const stage = document.getElementById('treeStage');
+      bar.classList.remove('active');
+      stage.classList.remove('placement-mode');
+      const oldPreview = stage.querySelector('.ornament.draft-preview');
+      if (oldPreview) oldPreview.remove();
+    }
+
+    function backToFormFromPlacement() {
+      exitPlacementMode();
+      openModal('formModal');
+    }
+
+    function cancelDraftPlacement() {
+      draftPlacement = null;
+      exitPlacementMode();
+      resetForm();
+      showToast('ยกเลิกการวางของตกแต่งแล้ว');
+    }
+
+    function renderDraftPreview() {
+      const stage = document.getElementById('treeStage');
+      const existingPreview = stage.querySelector('.ornament.draft-preview');
+      if (existingPreview) existingPreview.remove();
+      if (!draftPlacement) return;
+
+      const ornCfg = findOrnamentConfig(draftPlacement.ornamentId);
+      const el = document.createElement('div');
+      el.className = 'ornament draft-preview';
+      el.innerHTML = `${renderOrnamentVisual(ornCfg)}<span class="draft-badge">ลากเพื่อย้าย</span>`;
+      el.style.left = draftPlacement.posX + '%';
+      el.style.top = draftPlacement.posY + '%';
+
+      attachDragHandlers(el, {
+        getInitialPos: () => ({ posX: draftPlacement.posX, posY: draftPlacement.posY }),
+        onDragMove: (xPct, yPct) => {
+          draftPlacement.posX = xPct;
+          draftPlacement.posY = yPct;
+          el.style.left = xPct + '%';
+          el.style.top = yPct + '%';
+          const overlapping = hasOverlapAt(xPct, yPct, getItems());
+          el.classList.toggle('overlap-warning', overlapping);
+        },
+        onDragEnd: (xPct, yPct) => {
+          const safeSpot = findNearestFreeSpot(xPct, yPct, getItems(), null, false);
+          draftPlacement.posX = safeSpot.posX;
+          draftPlacement.posY = safeSpot.posY;
+          el.style.left = safeSpot.posX + '%';
+          el.style.top = safeSpot.posY + '%';
+          el.classList.remove('overlap-warning');
+          if (safeSpot.posX !== xPct || safeSpot.posY !== yPct) {
+            showToast('ขยับหลบจุดที่ซ้อนกับของชิ้นอื่นให้อัตโนมัติ');
+          }
+        }
+      });
+
+      stage.appendChild(el);
+    }
+
+    async function confirmAndSubmitDraft() {
+      if (!draftPlacement) return;
+      const confirmBtn = document.getElementById('confirmPlaceBtn');
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'กำลังบันทึก...';
 
       try {
-        const pos = randomTreePosition();
-        const chosenOrn = findOrnamentConfig(selectedOrnamentKey);
+        const latestItems = hasFirebaseConfigured()
+          ? await fetchFirebaseItems().catch(() => getItems())
+          : getItems();
+
+        const safePos = findNearestFreeSpot(
+          draftPlacement.posX,
+          draftPlacement.posY,
+          latestItems,
+          null,
+          false
+        );
+
+        const chosenOrn = findOrnamentConfig(draftPlacement.ornamentId);
         const itemId = 'orn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
 
         const newItem = {
           id: itemId,
           fbKey: itemId,
-          name,
+          name: draftPlacement.name,
           ornamentId: chosenOrn.id,
           ornament: chosenOrn.icon,
-          message,
-          imageUrl: imgFile ? await fileToDataUrl(imgFile) : '',
-          audioUrl: audioFile ? await fileToDataUrl(audioFile) : '',
-          posX: pos.posX,
-          posY: pos.posY,
+          message: draftPlacement.message,
+          imageUrl: draftPlacement.imgFile ? await fileToDataUrl(draftPlacement.imgFile) : '',
+          audioUrl: draftPlacement.audioFile ? await fileToDataUrl(draftPlacement.audioFile) : '',
+          posX: String(safePos.posX),
+          posY: String(safePos.posY),
           createdAt: Date.now()
         };
 
@@ -991,23 +1448,99 @@
           const updated = await fetchFirebaseItems();
           saveItems(updated);
           renderOrnaments(updated);
-          showToast('วางของตกแต่งบน Firebase แล้ว');
+          showToast('แขวนของตกแต่งบนต้นสนเรียบร้อยแล้ว!');
         } else {
-          const items = getItems();
-          items.push(newItem);
-          saveItems(items);
-          renderOrnaments(items);
-          showToast('วางของตกแต่งบนต้นสนแล้ว');
+          latestItems.push(newItem);
+          saveItems(latestItems);
+          renderOrnaments(latestItems);
+          showToast('แขวนของตกแต่งบนต้นสนเรียบร้อยแล้ว!');
         }
 
+        draftPlacement = null;
+        exitPlacementMode();
         resetForm();
-        closeModal('formModal');
       } catch {
-        statusEl.textContent = 'บันทึกขึ้น Firebase ไม่สำเร็จ ลองตรวจสอบ URL และ Rules';
+        showToast('บันทึกขึ้น Firebase ไม่สำเร็จ ลองกดยืนยันอีกครั้ง');
       } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'บันทึกชื่อและวางบนต้นสน';
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'ยืนยันตำแหน่งและแขวนบนต้นสน';
       }
+    }
+
+    // =========================================================
+    // ฟังก์ชันจัดการการลากด้วยนิ้ว/เมาส์ (Pointer Events) ใช้ร่วมกันทั้งผู้ส่งและแอดมิน
+    // =========================================================
+    function attachDragHandlers(el, handlers) {
+      let activePointerId = null;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startPosX = 50;
+      let startPosY = 50;
+      let moved = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (handlers.canDrag && !handlers.canDrag()) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        activePointerId = e.pointerId;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        const init = handlers.getInitialPos();
+        startPosX = Number(init.posX) || 50;
+        startPosY = Number(init.posY) || 50;
+        moved = false;
+        isDraggingOrnament = true;
+        el.classList.add('dragging');
+
+        try { el.setPointerCapture(e.pointerId); } catch {}
+        e.preventDefault();
+        e.stopPropagation();
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activePointerId) return;
+        const dx = e.clientX - startClientX;
+        const dy = e.clientY - startClientY;
+        if (!moved && Math.hypot(dx, dy) > 4) {
+          moved = true;
+        }
+        if (!moved) return;
+
+        const stageRect = document.getElementById('treeStage').getBoundingClientRect();
+        const nextX = startPosX + (dx / Math.max(1, stageRect.width)) * 100;
+        const nextY = startPosY + (dy / Math.max(1, stageRect.height)) * 100;
+        const clamped = clampPositionToStage(nextX, nextY);
+
+        if (handlers.onDragMove) {
+          handlers.onDragMove(clamped.posX, clamped.posY);
+        }
+      });
+
+      const finishPointer = async (e) => {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        el.classList.remove('dragging');
+        setTimeout(() => { isDraggingOrnament = false; }, 60);
+
+        if (!moved) {
+          if (handlers.onTap) handlers.onTap();
+          return;
+        }
+
+        const stageRect = document.getElementById('treeStage').getBoundingClientRect();
+        const dx = e.clientX - startClientX;
+        const dy = e.clientY - startClientY;
+        const rawX = startPosX + (dx / Math.max(1, stageRect.width)) * 100;
+        const rawY = startPosY + (dy / Math.max(1, stageRect.height)) * 100;
+        const clamped = clampPositionToStage(rawX, rawY);
+
+        if (handlers.onDragEnd) {
+          await handlers.onDragEnd(clamped.posX, clamped.posY);
+        }
+      };
+
+      el.addEventListener('pointerup', finishPointer);
+      el.addEventListener('pointercancel', finishPointer);
     }
 
     function resetForm() {
@@ -1024,18 +1557,65 @@
 
     function renderOrnaments(items) {
       const stage = document.getElementById('treeStage');
-      stage.querySelectorAll('.ornament').forEach((el) => el.remove());
+      stage.querySelectorAll('.ornament:not(.draft-preview)').forEach((el) => el.remove());
 
       items.forEach((item, index) => {
         const ornCfg = findOrnamentConfig(item.ornamentId || item.ornament);
         const el = document.createElement('div');
-        el.className = 'ornament';
+        el.className = 'ornament' + (isAdminUnlocked ? ' admin-draggable' : '');
         el.innerHTML = renderOrnamentVisual(ornCfg);
         el.style.left = (item.posX || 50) + '%';
         el.style.top = (item.posY || 50) + '%';
         el.style.animationDelay = ((index % 6) * 0.35) + 's';
-        el.title = `ของตกแต่งจาก ${item.name}`;
-        el.addEventListener('click', () => handleOrnamentClick(item));
+        el.title = isAdminUnlocked
+          ? `ลากเพื่อย้าย หรือกดเพื่อดูข้อความจาก ${item.name}`
+          : `ของตกแต่งจาก ${item.name}`;
+
+        if (isAdminUnlocked) {
+          // 2) แอดมินลากย้ายตำแหน่งของตกแต่งที่วางแล้วได้ และป้องกันการซ้อนทับ
+          attachDragHandlers(el, {
+            canDrag: () => isAdminUnlocked,
+            getInitialPos: () => ({ posX: item.posX || 50, posY: item.posY || 50 }),
+            onDragMove: (xPct, yPct) => {
+              el.style.left = xPct + '%';
+              el.style.top = yPct + '%';
+            },
+            onDragEnd: async (xPct, yPct) => {
+              const allItems = getItems();
+              const safePos = findNearestFreeSpot(xPct, yPct, allItems, item.id, false);
+              el.style.left = safePos.posX + '%';
+              el.style.top = safePos.posY + '%';
+
+              const updatedItem = {
+                ...item,
+                posX: String(safePos.posX),
+                posY: String(safePos.posY)
+              };
+
+              const updatedList = allItems.map((entry) =>
+                entry.id === item.id ? updatedItem : entry
+              );
+              saveItems(updatedList);
+              item.posX = updatedItem.posX;
+              item.posY = updatedItem.posY;
+
+              if (hasFirebaseConfigured()) {
+                try {
+                  await pushFirebaseItem(updatedItem);
+                  showToast(`ย้ายของตกแต่งของ "${item.name}" เรียบร้อยแล้ว`);
+                } catch {
+                  showToast('บันทึกตำแหน่งใหม่ขึ้น Firebase ไม่สำเร็จ');
+                }
+              } else {
+                showToast(`ย้ายของตกแต่งของ "${item.name}" เรียบร้อยแล้ว`);
+              }
+            },
+            onTap: () => handleOrnamentClick(item)
+          });
+        } else {
+          el.addEventListener('click', () => handleOrnamentClick(item));
+        }
+
         stage.appendChild(el);
       });
     }
@@ -1136,7 +1716,7 @@
       clearInterval(pollTimerId);
       const ms = Number(CONFIG.firebase.pollIntervalMs) || 6000;
       pollTimerId = setInterval(() => {
-        if (!document.hidden && hasFirebaseConfigured()) {
+        if (!document.hidden && hasFirebaseConfigured() && !isDraggingOrnament) {
           syncFromFirebase(false);
         }
       }, ms);
@@ -1146,7 +1726,11 @@
       applyConfig();
       updateAdminButton();
       const cached = getItems();
-      if (cached.length > 0) renderOrnaments(cached);
+      if (cached.length > 0) {
+        const { items: separated } = separateOverlappingItems(cached);
+        saveItems(separated);
+        renderOrnaments(separated);
+      }
       syncFromFirebase(false);
       startPolling();
     });
